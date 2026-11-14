@@ -16,6 +16,9 @@ import sys
 HEADERS = ["素材引用", "生成目标", "光影设计", "时间轴", "保持一致"]
 MUSIC_WORDS = ["音乐", "背景音乐", "BGM", "配乐", "器乐", "旋律", "氛围铺底音"]
 VAGUE = ["炫酷", "华丽", "强大灵力", "强大的灵力", "仙气爆发", "满屏能量", "神秘光芒", "霸气", "震撼", "充满力量", "凌厉"]
+# 游戏引擎、渲染术语：会把画面往 CG 推（特效光效.md 第十九节）。不收「运动模糊」「motion blur」，skill 自己在用径向模糊。
+CG_WORDS = ["虚幻引擎", "UE5", "Unreal", "Niagara", "Emissive", "Afterglow", "粒子系统",
+            "CG质感", "CG 质感", "8K", "渲染", "采样"]
 TASK_WORDS = ["修改", "替换", "增加", "删除", "延长", "延续", "续写"]
 MEDIUM = "雾|尘|烟|落叶|叶|水|雪|云|碎|草|石|沙|地面|瓦|火星|余烬"
 LIT = "照亮|打亮|映|染|受光|反光|勾亮|点亮"
@@ -193,6 +196,10 @@ def check(text, music=False, canvas=True, single_shot=False):
     hits = [w for w in VAGUE if w in text]
     if hits:
         warn.append("空话，换成看得见的画面：" + "、".join(hits))
+    hits = [w for w in CG_WORDS if w.lower() in text.lower()]
+    if hits:
+        warn.append("游戏引擎、渲染术语会把画面往 CG 推，模型也不按参数执行，换成看得见的结果"
+                    "（见 Seedance写法与返修.md 第九节）：" + "、".join(hits))
     hits = [w for w in TASK_WORDS if w in text]
     if hits:
         warn.append("参考生视频里出现了可能被判成编辑或延长的词（用首尾帧、编辑、延长任务时可忽略）：" + "、".join(hits))
