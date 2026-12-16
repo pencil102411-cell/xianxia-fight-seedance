@@ -28,7 +28,7 @@ description: 新一代仙侠打斗、御剑飞行与法术特效 Seedance 2.5 �
 | 规划法术特效设定图 | 按 `references/02-特效光效与软兵器丝线.md` 列出图目与规避色偏要求；MJ 出图交 `mj-cinematic-prompts` |
 | 按粗剪或生成结果多轮返修 | 先对照 `references/05-Seedance写法实测与返修.md` 找根因，仅改受影响段落 |
 
-> 若当前项目存在总调度 `进度表.md`，先走 `film-pipeline`；需要上玄上画布或提交生成（消耗积分前必须确认）时交 `xuanshang-canvas`。
+> 若当前项目存在总调度 `进度表.md`，先走 `film-pipeline`；需要上画布或提交生成（消耗积分前必须确认）时用画布自带的 MCP。
 
 ---
 

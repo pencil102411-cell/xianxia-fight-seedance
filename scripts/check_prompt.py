@@ -5,7 +5,7 @@
   --flight       纯御剑飞行/破云/巨兽奇观长镜（ASL 3-5s，不误报切镜少，允许远去成点）
   --single-shot  首帧单镜头（一镜到底），改查有没有误写切镜/推摇
   --music        用户明确要配乐时加，不查音乐禁词
-  --not-canvas   不上玄上画布时加，允许 (音频N)
+  --not-canvas   不上画布、或画布 MCP 支持参考音频时加，允许 (音频N)
 
 退出码：0 没有「必须改」；1 有「必须改」；2 读不到文件。
 """
@@ -184,7 +184,7 @@ def check(text, music=False, canvas=True, single_shot=False, flight=False):
     for m in re.finditer(r"(?<![(（@])(图片|视频|音频)\s*\d+", text):
         must.append(f"素材引用漏括号：{m.group(0)}")
     if canvas and re.search(r"\(音频\d+\)", text):
-        must.append("玄上画布第一版不支持参考音频，请改文字描述（不上画布加 --not-canvas）")
+        must.append("默认按画布不支持参考音频检查，请改文字描述（不上画布、或画布 MCP 支持参考音频时加 --not-canvas）")
     for kind in ("图片", "视频", "音频"):
         nums = sorted({int(n) for n in re.findall(rf"\({kind}(\d+)\)", text)})
         if nums and nums != list(range(1, nums[-1] + 1)):
@@ -276,7 +276,7 @@ def main():
     ap.add_argument("--flight", action="store_true", help="御剑飞行/破云/巨兽长镜模式")
     ap.add_argument("--single-shot", action="store_true", help="首帧单镜头一镜到底模式")
     ap.add_argument("--music", action="store_true", help="允许配乐，不查音乐禁词")
-    ap.add_argument("--not-canvas", action="store_true", help="不上玄上画布，允许 (音频N)")
+    ap.add_argument("--not-canvas", action="store_true", help="不上画布、或画布 MCP 支持参考音频时加，允许 (音频N)")
     args = ap.parse_args()
     try:
         with open(args.file, encoding="utf-8-sig") as f:
